@@ -1,0 +1,41 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/balazsruda85/camera-agent
+  tag: "0.1.0"
+  pullPolicy: Always
+
+imagePullSecrets: []
+
+service:
+  type: ClusterIP
+  port: 8080
+
+existingSecret: camera-agent-secret
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
+
+cameras:
+  balcony:
+    name: Erkély
+    protocol: rtsp
+    host_env: BALCONY_IP
+    port: 554
+    path: /1
+    username_env: BALCONY_USERNAME
+    password_env: BALCONY_PASSWORD
+
+  electricity-meter:
+    name: Villanyóra szekrény
+    protocol: rtsp
+    host_env: ELECTRICITY_IP
+    port: 554
+    path: /1
+    username_env: ELECTRICITY_USERNAME
+    password_env: ELECTRICITY_PASSWORD

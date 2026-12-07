@@ -1,0 +1,18 @@
+cameras:
+  balcony:
+    name: Erkély
+    protocol: rtsp
+    host_env: BALCONY_IP
+    port: 554
+    path: /1
+    username_env: BALCONY_USERNAME
+    password_env: BALCONY_PASSWORD
+
+  electricity-meter:
+    name: Villanyóra szekrény
+    protocol: rtsp
+    host_env: ELECTRICITY_IP
+    port: 554
+    path: /1
+    username_env: ELECTRICITY_USERNAME
+    password_env: ELECTRICITY_PASSWORD
