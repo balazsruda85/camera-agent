@@ -40,3 +40,6 @@ cameras:
     path: /1
     username_env: ELECTRICITY_USERNAME
     password_env: ELECTRICITY_PASSWORD
+env:
+  BALCONY_IP: "192.168.100.71"
+  ELECTRICITY_IP: "192.168.100.72"

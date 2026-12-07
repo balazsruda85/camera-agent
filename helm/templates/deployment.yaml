@@ -13,6 +13,7 @@ spec:
         app: {{ .Release.Name }}
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/config: {{ list .Values.cameras .Values.env | toYaml | sha256sum | quote }}
     spec:
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
@@ -31,6 +32,8 @@ spec:
           envFrom:
             - secretRef:
                 name: {{ .Values.existingSecret }}
+            - configMapRef:
+                name: { { .Release.Name } }-config
 
           volumeMounts:
             - name: camera-config
@@ -58,3 +61,6 @@ spec:
         - name: camera-config
           configMap:
             name: {{ .Release.Name }}-config
+            items:
+                - key: cameras.yaml
+                  path: cameras.yaml

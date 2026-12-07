@@ -6,3 +6,7 @@ data:
   cameras.yaml: |
     cameras:
       {{- toYaml .Values.cameras | nindent 6 }}
+
+  {{- range $key, $value := .Values.env }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}
