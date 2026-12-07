@@ -32,7 +32,7 @@ spec:
             - secretRef:
                 name: {{ .Values.existingSecret }}
             - configMapRef:
-                name: { { .Release.Name } }-config
+                name: {{ .Release.Name }}-config
 
           volumeMounts:
             - name: camera-config
