@@ -63,7 +63,13 @@ def snapshot(request: SnapshotRequest):
         f"{camera['path']}"
     )
 
-    logger.info("Connecting to camera via RTSP: %s", url)
+    logger.info(
+        "Connecting to camera via RTSP: rtsp://%s:****@%s:%s%s",
+        username,
+        host,
+        camera["port"],
+        camera["path"]
+    )
 
     try:
         result = subprocess.run(

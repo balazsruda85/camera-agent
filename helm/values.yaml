@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/balazsruda85/camera-agent
-  tag: "0.1.0"
+  tag: "0.1.1"
   pullPolicy: Always
 
 imagePullSecrets:
