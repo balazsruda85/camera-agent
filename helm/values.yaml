@@ -6,7 +6,7 @@ image:
   pullPolicy: Always
 
 imagePullSecrets:
-  - ghcr-secret
+  - name: ghcr-secret
 
 service:
   type: ClusterIP
