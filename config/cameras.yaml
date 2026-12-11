@@ -5,6 +5,7 @@ cameras:
     host_env: BALCONY_IP
     port: 554
     path: /1
+    auth: true
     username_env: BALCONY_USERNAME
     password_env: BALCONY_PASSWORD
 
@@ -14,5 +15,11 @@ cameras:
     host_env: ELECTRICITY_IP
     port: 554
     path: /1
-    username_env: ELECTRICITY_USERNAME
-    password_env: ELECTRICITY_PASSWORD
+    auth: false
+
+ollama:
+  protocol: http
+  host_env: OLLAMA_HOST
+  port: 11434
+  path: /api/chat
+  model: qwen2.5vl:7b

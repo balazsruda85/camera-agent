@@ -3,9 +3,11 @@ kind: ConfigMap
 metadata:
   name: {{ .Release.Name }}-config
 data:
-  cameras.yaml: |
+  settings.yaml: |
     cameras:
       {{- toYaml .Values.cameras | nindent 6 }}
+    ollama:
+      {{- toYaml .Values.ollama | nindent 6 }}
 
   {{- range $key, $value := .Values.env }}
   {{ $key }}: {{ $value | quote }}

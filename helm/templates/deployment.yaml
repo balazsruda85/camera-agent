@@ -61,5 +61,5 @@ spec:
           configMap:
             name: {{ .Release.Name }}-config
             items:
-                - key: cameras.yaml
-                  path: cameras.yaml
+                - key: settings.yaml
+                  path: settings.yaml

@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/balazsruda85/camera-agent
-  tag: "0.1.1"
+  tag: 0.2.0
   pullPolicy: Always
 
 imagePullSecrets:
@@ -42,4 +42,12 @@ cameras:
     password_env: ELECTRICITY_PASSWORD
 env:
   BALCONY_IP: "192.168.100.71"
-  ELECTRICITY_IP: "192.168.100.71"
+  ELECTRICITY_IP: "192.168.100.76"
+  OLLAMA_HOST: "ollama.ai-platform.svc.cluster.local"
+
+ollama:
+  protocol: http
+  host_env: OLLAMA_HOST
+  port: 11434
+  path: /api/chat
+  model: qwen2.5vl:7b

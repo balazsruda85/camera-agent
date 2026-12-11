@@ -4,16 +4,20 @@ import base64
 import subprocess
 import logging
 
-logger = logging.getLogger("uvicorn.error")
+logger = logging.getLogger(__name__)
 
 from urllib.parse import quote
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from libs.electricity_meter import main
 
 app = FastAPI(title="hazAI Camera Agent")
 
-with open("/config/cameras.yaml") as file:
-    cameras = yaml.safe_load(file)["cameras"]
+with open("/config/settings.yaml") as file:
+    settings = yaml.safe_load(file)
+
+cameras = settings["cameras"]
+ollama = settings["ollama"]
 
 
 class SnapshotRequest(BaseModel):
@@ -35,6 +39,23 @@ def list_cameras():
         for camera_id, config in cameras.items()
     ]
 
+
+@app.get("/api/v1/get_current_electricity")
+def get_current_electricity():
+
+    camera = cameras["electricity-meter"]
+    host = os.environ[camera["host_env"]]
+
+    ollamaHost = os.environ[ollama["host_env"]]
+
+    ollamaUrl = (
+        f"{ollama['protocol']}://{ollamaHost}"
+        f":{ollama['port']}{ollama['path']}"
+    )
+
+    model = ollama["model"]
+
+    return main(host, ollamaUrl, model)
 
 @app.post("/api/v1/snapshot")
 def snapshot(request: SnapshotRequest):
