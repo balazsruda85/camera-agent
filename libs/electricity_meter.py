@@ -295,7 +295,7 @@ def main(host, OLLAMA_URL, model):
 
         if aiContent["valid"] and aiContent["reading"]:
             result = {
-                "answer": "The current electricity meter reading is " + aiContent["reading"]  + " kWh",
+                "answer": "Az aktuális mérőóra állás: " + aiContent["reading"]  + " kWh",
                 "result": aiContent["reading"],
                 "image": validPictures[0]
             }
