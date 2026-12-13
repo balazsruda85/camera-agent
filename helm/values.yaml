@@ -51,3 +51,21 @@ ollama:
   port: 11434
   path: /api/chat
   model: qwen2.5vl:7b
+
+mesh:
+  externalCameras:
+    - name: electricity-meter-camera
+      host: electricity-meter-camera.external
+      address: "192.168.100.76"
+      ports:
+        - number: 80
+          name: http
+          protocol: HTTP
+
+    - name: balcony-camera
+      host: balcony-camera.external
+      address: "192.168.100.71"
+      ports:
+        - number: 554
+          name: rtsp
+          protocol: TCP
