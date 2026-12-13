@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: {{ .Release.Name }}
   labels:
-    app: { { .Release.Name } }
+    app: {{ .Release.Name }}
     version: { { .Values.image.tag | quote } }
 spec:
   replicas: {{ .Values.replicaCount }}
