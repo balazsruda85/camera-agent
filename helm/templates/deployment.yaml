@@ -2,6 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ .Release.Name }}
+  labels:
+    app: { { .Release.Name } }
+    version: { { .Values.image.tag | quote } }
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
