@@ -59,13 +59,13 @@ mesh:
       address: "192.168.100.76"
       ports:
         - number: 80
-          name: http
-          protocol: HTTP
+          name: tcp-http
+          protocol: TCP
 
     - name: balcony-camera
       host: balcony-camera.external
       address: "192.168.100.71"
       ports:
         - number: 554
-          name: rtsp
+          name: tcp-rtsp
           protocol: TCP
