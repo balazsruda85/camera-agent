@@ -8,6 +8,7 @@ metadata:
 spec:
   hosts:
     - {{ .host | quote }}
+    - {{ .address | quote }}
   addresses:
     - {{ printf "%s/32" .address | quote }}
   location: MESH_EXTERNAL
