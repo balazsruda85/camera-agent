@@ -7,11 +7,11 @@ spec:
   selector:
     matchLabels:
       app: {{ .Release.Name }}
-      version: {{ .Values.image.tag | quote }}
   template:
     metadata:
       labels:
         app: {{ .Release.Name }}
+        version: {{ .Values.image.tag | quote }}
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
